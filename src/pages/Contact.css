@@ -1,0 +1,126 @@
+.contact__layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ── Form ── */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.contact__submit {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+}
+
+/* ── Field ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 13.5px;
+  font-family: var(--font-ui);
+  background: var(--bg-2);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+
+.field__input::placeholder { color: var(--text-3); }
+
+.field__input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+
+.field__input--error { border-color: #c0392b; }
+
+.field__error {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #c0392b;
+  letter-spacing: 0.04em;
+}
+
+/* ── Aside / Socials ── */
+.contact__aside {
+  padding-top: 0.5rem;
+}
+
+.contact__social {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.contact__social:first-of-type { border-top: 1px solid var(--border); }
+.contact__social:hover { opacity: 0.7; }
+
+.contact__social-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.contact__social-value {
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* ── Sent state ── */
+.contact--sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 4rem;
+}
+
+.contact__check {
+  font-size: 3rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .contact__layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .contact__aside { border-top: 1px solid var(--border); padding-top: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .contact__row { grid-template-columns: 1fr; }
+}

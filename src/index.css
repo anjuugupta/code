@@ -1,0 +1,155 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Core backgrounds ── */
+  --bg:      #080808;
+  --bg-2:    #0f0f0f;
+  --bg-3:    #161616;
+  --surface: #1a1a1a;
+
+  /* ── Borders ── */
+  --border:       rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.15);
+
+  /* ── Text ── */
+  --text:   #f0ede6;
+  --text-2: #a09d97;
+  --text-3: #5a5752;
+
+  /* ── Gold ── */
+  --gold:     #c9a84c;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-glow:rgba(201,168,76,0.08);
+
+  /* ── Typography ── */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui:      'Syne', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --font-sans:    'Syne', system-ui, sans-serif; /* alias */
+  --font-serif:   'Cormorant Garamond', Georgia, serif; /* alias */
+
+  /* ── Easing ── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Radii ── */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* ── color-* aliases (for Projects/Skills/Contact CSS) ── */
+  --color-text:         var(--text);
+  --color-bg:           var(--bg);
+  --color-surface:      var(--bg-2);
+  --color-border:       var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-muted:        var(--text-2);
+  --color-subtle:       var(--text-3);
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom cursor ── */
+#cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s var(--ease-out), opacity 0.2s;
+  transform: translate(-50%, -50%);
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.4);
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.4s var(--ease-out), width 0.3s, height 0.3s, opacity 0.2s;
+  transform: translate(-50%, -50%);
+}
+
+#cursor.hovering      { transform: translate(-50%, -50%) scale(0); }
+#cursor-ring.hovering { width: 56px; height: 56px; border-color: var(--gold); }
+
+/* Hide custom cursor on touch devices */
+@media (hover: none) {
+  #cursor, #cursor-ring { display: none; }
+  body { cursor: auto; }
+  .btn, .service-card, .project-card { cursor: pointer; }
+}
+
+::selection { background: var(--gold); color: var(--bg); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-3); border-radius: 2px; }
+
+/* ── Keyframes ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideRight {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulse-gold {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Animation helpers ── */
+.animate-fade-up  { animation: fadeUp  0.9s var(--ease-out) both; }
+.animate-fade-in  { animation: fadeIn  0.7s var(--ease-out) both; }
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
